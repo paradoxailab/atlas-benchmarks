@@ -109,7 +109,7 @@ Where our models enter other groups' leaderboards, under their rules.
 
 | Benchmark | Owner | Our entry | Status |
 |---|---|---|---|
-| [WEATHER-5K](https://github.com/taohan10200/WEATHER-5K) | Han et al. | Atlas-5K 25M, 24 h: T 1.40, Td 1.47, wind 1.17 / 53.3°, SLP 1.47 MAE — below every model on their leaderboard at 24 h | [submitted 16 Dec 2026](https://github.com/taohan10200/WEATHER-5K/issues/6); 72–168 h pending |
+| [WEATHER-5K](https://github.com/taohan10200/WEATHER-5K) | Han et al. | Atlas-5K 25M, 24 h: T 1.40, Td 1.47, wind 1.17 / 53.3°, SLP 1.47 MAE — below every model on their leaderboard at 24 h. Atlas-5K 10M, 72 h: lowest MAE on all five variables (overall 15.6 vs 16.4 best), but higher wind-direction and overall MSE (1717 vs 1631 best) | [submitted 16 Dec 2026](https://github.com/taohan10200/WEATHER-5K/issues/6); 72 h added 17 Dec; 120–168 h running |
 | [GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval) | Salesforce | Atlas-TS (deep-learning track, trained per dataset) | pre-registered; run pending |
 | [WeatherReal](https://github.com/microsoft/WeatherReal-Benchmark) | Microsoft | Atlas-WX (station point forecasts) | planned |
 | [fev-bench](https://github.com/autogluon/fev) | AWS | Atlas-TS | planned |
