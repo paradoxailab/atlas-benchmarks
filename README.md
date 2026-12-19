@@ -16,7 +16,7 @@ live app: [AtlasWeb](https://atlaswebapp.paradoxailab.com) · contact: info@para
 | **Atlas-WX 2025** | 1–7 day station weather at 8,791 stations worldwide | 810 family × opponent cells vs IFS, GFS, AIFS (raw and bias-corrected), MOS | [below](#atlas-wx-2025-station-weather-17-days) |
 
 Our models also enter **other people's** benchmarks under their rules: [WEATHER-5K](#external-benchmarks) (submitted,
-16 Dec 2026), GIFT-Eval (full run complete, 17 Dec 2026; scores being compiled), more in the [external table](#external-benchmarks).
+16 Dec 2026), GIFT-Eval ([submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293)), more in the [external table](#external-benchmarks).
 
 ### Where we stand (19 Dec 2026)
 
@@ -25,7 +25,7 @@ Our models also enter **other people's** benchmarks under their rules: [WEATHER-
 - **India air quality (PIAB v1, 263 CPCB stations):** lowest MAE of every entry, ahead of TimesFM 2.5 zero-shot.
 - **Traffic (ParadoxBench 1.2, six road networks):** lowest test MAE on 4 of 6 (PEMS04, PEMS07, METR-LA, PEMS-BAY) with a 0.3–0.4M-parameter model; STAEformer leads PEMS08 and TimesFM 3.0 leads PEMS03.
 - **WEATHER-5K (external, 5,672 stations):** lowest MAE of every model on its leaderboard at 24 h; lowest MAE on all five variables at 72 h, but higher wind-direction and overall MSE than the best entries.
-- **GIFT-Eval (external, Salesforce, 97 configurations):** one pre-registered full run finished on 17 Dec 2026 ([public notebook](https://www.kaggle.com/code/anupam16singh/gifteval-kaggle)); scores will be posted here and submitted to the GIFT-Eval leaderboard, whatever they are.
+- **GIFT-Eval (external, Salesforce, 97 configurations):** Atlas-TS, trained from scratch per dataset, scores MASE 0.810 and CRPS 0.559 relative to Seasonal Naive. That is 4th of 15 among `deep-learning` entries on both metrics (behind xLSTM-Mixer 0.510, AugmentedFormer-Plus 0.521 and AugmentedFormer 0.525 on CRPS; ahead of PatchTST, TFT, iTransformer, DLinear, N-BEATS and DeepAR), and 158th of 204 overall, where pretrained, zero-shot and agentic foundation models lead. Pre-registered predictions: 3 held (beats Seasonal Naive, DLinear-t, and PatchTST / iTransformer / TFT), 4 failed (best deep-learning entry, beats Yug, MASE below 0.80, worse on long than short horizons). [Submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293).
 
 ---
 
@@ -119,7 +119,7 @@ Where our models enter other groups' leaderboards, under their rules.
 | Benchmark | Owner | Our entry | Status |
 |---|---|---|---|
 | [WEATHER-5K](https://github.com/taohan10200/WEATHER-5K) | Han et al. | Atlas-5K 25M, 24 h: T 1.40, Td 1.47, wind 1.17 / 53.3°, SLP 1.47 MAE — below every model on their leaderboard at 24 h. Atlas-5K 10M, 72 h: lowest MAE on all five variables (overall 15.6 vs 16.4 best), but higher wind-direction and overall MSE (1717 vs 1631 best) | [submitted 16 Dec 2026](https://github.com/taohan10200/WEATHER-5K/issues/6); 72 h added 17 Dec; 120 h validated (2022), 120 h and 168 h test runs pending |
-| [GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval) | Salesforce | Atlas-TS (deep-learning track, trained per dataset) | pre-registered; full run complete 17 Dec 2026 ([notebook](https://www.kaggle.com/code/anupam16singh/gifteval-kaggle)); scores being compiled, then PR to the leaderboard |
+| [GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval) | Salesforce | Atlas-TS (deep-learning track, trained per dataset): MASE 0.810, CRPS 0.559 vs Seasonal Naive — 4th of 15 deep-learning entries, 158th of 204 overall | [submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293) ([run notebook](https://www.kaggle.com/code/anupam16singh/gifteval-kaggle)) |
 | [WeatherReal](https://github.com/microsoft/WeatherReal-Benchmark) | Microsoft | Atlas-WX (station point forecasts) | planned |
 | [fev-bench](https://github.com/autogluon/fev) | AWS | Atlas-TS | planned |
 | [LargeST](https://github.com/liuxu77/LargeST) | NUS et al. | PWM-Dyn on the LargeST protocol | planned |
