@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks, results or leaderboards, please cite them as below."
+title: "ParadoxAI Lab Benchmarks: open leaderboards for physical world models"
+type: dataset
+authors:
+  - family-names: Kumar
+    given-names: Aditya
+    affiliation: ParadoxAI Lab (PARADOXAILAB PRIVATE LIMITED)
+  - family-names: Singh
+    given-names: Anupam
+    affiliation: ParadoxAI Lab (PARADOXAILAB PRIVATE LIMITED)
+repository-code: "https://github.com/paradoxailab/atlas-benchmarks"
+url: "https://paradoxailab.com"
+license: Apache-2.0
+date-released: "2026-12-19"
+keywords:
+  - world model
+  - weather forecasting
+  - air quality
+  - traffic forecasting
+  - benchmark
+  - WEATHER-5K
+  - GIFT-Eval
+abstract: >-
+  Open benchmarks and leaderboards for forecasting the physical world: station weather (Atlas-WX 2025),
+  air quality in Indian cities (PIAB v1), traffic and rainfall (ParadoxBench 1.2) and the wider Earth system
+  (Atlas World Dynamics 2025), with frozen test windows, one scorer, saved forecasts and every loss reported,
+  plus ParadoxAI Lab's entries on external benchmarks such as WEATHER-5K and GIFT-Eval.
