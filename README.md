@@ -18,7 +18,7 @@ live app: [AtlasWeb](https://atlaswebapp.paradoxailab.com) · contact: info@para
 Our models also enter **other people's** benchmarks under their rules: [WEATHER-5K](#external-benchmarks) (submitted,
 16 Dec 2026), GIFT-Eval ([submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293)), more in the [external table](#external-benchmarks).
 
-### Where we stand (19 Dec 2026)
+### Where we stand (22 Dec 2026)
 
 - **Station weather, 1–7 days (Atlas-WX 2025, 8,791 stations worldwide):** 739 WIN, 40 TIE, 21 LOSS of 810 cells against ECMWF IFS, NOAA GFS, ECMWF AIFS (raw and bias-corrected) and MOS.
 - **One model of the Earth's elements (Atlas-Earth-10M, 9.9M parameters, pre-registered 2025 test):** 155 WIN, 33 TIE, 48 LOSS of 236. Wins every cell on India next-day PM2.5, NO₂ and O₃ against CAMS; loses part of day-1 weather to bias-corrected NWP and part of ocean waves to GFS-Wave / ECMWF WAM.
@@ -26,6 +26,16 @@ Our models also enter **other people's** benchmarks under their rules: [WEATHER-
 - **Traffic (ParadoxBench 1.2, six road networks):** lowest test MAE on 4 of 6 (PEMS04, PEMS07, METR-LA, PEMS-BAY) with a 0.3–0.4M-parameter model; STAEformer leads PEMS08 and TimesFM 3.0 leads PEMS03.
 - **WEATHER-5K (external, 5,672 stations):** all four leads now submitted. Lowest MAE of every model on its leaderboard at 24 h, and lowest MAE on all five variables and on overall MAE at 72 h, 120 h and 168 h (overall 15.6 / 16.8 / 17.3 vs 16.4 / 17.4 / 17.8 for the best listed model). On MSE it also leads on temperature, dewpoint and sea-level pressure, but wind direction keeps overall MSE behind Informer and Pyraformer (and Mamba at 120 h and 168 h).
 - **GIFT-Eval (external, Salesforce, 97 configurations):** Atlas-TS, trained from scratch per dataset, scores MASE 0.810 and CRPS 0.559 relative to Seasonal Naive. That is 4th of 15 among `deep-learning` entries on both metrics (behind xLSTM-Mixer 0.510, AugmentedFormer-Plus 0.521 and AugmentedFormer 0.525 on CRPS; ahead of PatchTST, TFT, iTransformer, DLinear, N-BEATS and DeepAR), and 158th of 204 overall, where pretrained, zero-shot and agentic foundation models lead. Pre-registered predictions: 3 held (beats Seasonal Naive, DLinear-t, and PatchTST / iTransformer / TFT), 4 failed (best deep-learning entry, beats Yug, MASE below 0.80, worse on long than short horizons). [Submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293).
+- **WeatherReal (external, Microsoft, 13,297 ISD stations, 2023, leads 6–168 h):** submitted in [microsoft/WeatherReal-Benchmark#21](https://github.com/microsoft/WeatherReal-Benchmark/issues/21) and scored with the benchmark's own `evaluate.py`.
+  - Mean RMSE: t 4.117, ws 2.220, msl 7.087, c 2.891.
+  - Wind speed is slightly better than ECMWF (2.251) and GFS (2.455), and cloud cover is better than ECMWF (3.319).
+  - Temperature and pressure are behind every model on the board. Atlas sees station history only, with no NWP input.
+- **LargeST (external, NUS, California 2019, 12→12 steps):** posted in [liuxu77/LargeST#15](https://github.com/liuxu77/LargeST/issues/15), scored with the benchmark's metric code.
+  - SD average MAE/RMSE/MAPE: 18.67 / 30.53 / 12.60%. That is about 5th of 13 on MAE (the best is GWNET at 17.74) and 4th on RMSE and MAPE.
+  - GBA average: 24.86 / 38.23 / 21.37%, against a best of 20.71 MAE. This run was cut off by the compute limit at 4,000 steps and had not converged.
+- **fev-bench (external, AWS, 100 tasks):** Atlas-TS submitted in [autogluon/fev#271](https://github.com/autogluon/fev/pull/271) as a task-specific model.
+  - Rank 61 of 74, skill score 0.264, win rate 0.209.
+  - A variant that shrinks forecasts toward the last value scored worse (rank 66), so it was not submitted.
 
 ---
 
