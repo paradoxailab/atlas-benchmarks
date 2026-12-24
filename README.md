@@ -124,15 +124,15 @@ A 90-day live test is running, with every forecast committed publicly before its
 
 ## External benchmarks
 
-Where our models enter other groups' leaderboards, under their rules.
+Where our models enter other groups' leaderboards, under their rules. All five entries are waiting for the maintainers' review (24 Dec 2026); the results are our own scoring with each benchmark's code.
 
 | Benchmark | Owner | Our entry | Status |
 |---|---|---|---|
 | [WEATHER-5K](https://github.com/taohan10200/WEATHER-5K) | Han et al. | Atlas-5K 25M, 24 h: T 1.40, Td 1.47, wind 1.17 / 53.3°, SLP 1.47 MAE — below every model on their leaderboard at 24 h. Atlas-5K 10M, 72 h / 120 h / 168 h: lowest MAE on all five variables at every lead (overall 15.6 / 16.8 / 17.3 vs best 16.4 / 17.4 / 17.8), but higher wind-direction and overall MSE (1717 / 1806 / 1847 vs best 1631 / 1720 / 1764) | [submitted 16 Dec 2026](https://github.com/taohan10200/WEATHER-5K/issues/6); 72 h added 17 Dec; 120 h and 168 h added 20 Dec |
 | [GIFT-Eval](https://github.com/SalesforceAIResearch/gift-eval) | Salesforce | Atlas-TS (deep-learning track, trained per dataset): MASE 0.810, CRPS 0.559 vs Seasonal Naive — 4th of 15 deep-learning entries, 158th of 204 overall | [submitted 19 Dec 2026](https://github.com/SalesforceAIResearch/gift-eval/pull/293) ([run notebook](https://www.kaggle.com/code/anupam16singh/gifteval-kaggle)) |
-| [WeatherReal](https://github.com/microsoft/WeatherReal-Benchmark) | Microsoft | Atlas-WX (station point forecasts) | planned |
-| [fev-bench](https://github.com/autogluon/fev) | AWS | Atlas-TS | planned |
-| [LargeST](https://github.com/liuxu77/LargeST) | NUS et al. | PWM-Dyn on the LargeST protocol | planned |
+| [WeatherReal](https://github.com/microsoft/WeatherReal-Benchmark) | Microsoft | Atlas-WX (station history only): mean RMSE t 4.117, ws 2.220, msl 7.087, c 2.891 — ahead of ECMWF and GFS on wind speed, behind every model on temperature and pressure | [submitted 22 Dec 2026](https://github.com/microsoft/WeatherReal-Benchmark/issues/21) |
+| [fev-bench](https://github.com/autogluon/fev) | AWS | Atlas-TS (task-specific): skill score 0.264, win rate 0.209 — rank 61 of 74 | [submitted 21 Dec 2026](https://github.com/autogluon/fev/pull/271) |
+| [LargeST](https://github.com/liuxu77/LargeST) | NUS et al. | PWM-Dyn: SD MAE 18.67 / RMSE 30.53 / MAPE 12.60% — about 5th of 13 on MAE; GBA run stopped by the compute limit before converging | [submitted 22 Dec 2026](https://github.com/liuxu77/LargeST/issues/15) |
 
 ## Cite
 
